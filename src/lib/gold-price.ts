@@ -53,14 +53,22 @@ export function generateHistory(days: number, points = 80): PricePoint[] {
   const out: PricePoint[] = [];
   const currentPrice = cached?.price ?? FALLBACK_PRICE;
   const isLongHorizon = days > 3650;
-  const startPrice = isLongHorizon
-    ? 35
-    : currentPrice * (1 - 0.03 + seededRandom(days) * 0.04);
+
+  // Approximate historical starting prices for realistic multi-year charts.
+  // Gold: ~$1050 (10y ago, 2015), ~$1280 (5y ago, 2020), ~$35 (1970s for ALL).
+  let startPrice: number;
+  if (isLongHorizon) startPrice = 35;
+  else if (days >= 365 * 10) startPrice = 1050;
+  else if (days >= 365 * 5) startPrice = 1280;
+  else if (days >= 365) startPrice = currentPrice * 0.82;
+  else startPrice = currentPrice * (1 - 0.03 + seededRandom(days) * 0.04);
+
   let price = startPrice;
-  const totalGrowth = isLongHorizon ? currentPrice - startPrice : currentPrice * 0.025;
+  const totalGrowth = currentPrice - startPrice;
+  const volatilityScale = isLongHorizon ? 0.04 : days >= 365 * 5 ? 0.025 : days >= 365 ? 0.018 : 0.012;
   for (let i = 0; i < points; i++) {
     const t = now - span + (span * i) / (points - 1);
-    const volatility = isLongHorizon ? price * 0.04 : currentPrice * 0.012;
+    const volatility = isLongHorizon ? price * volatilityScale : currentPrice * volatilityScale;
     const drift = (seededRandom(days * 31 + i) - 0.5) * volatility;
     const trendStep = totalGrowth / points;
     price = price + drift + trendStep;
