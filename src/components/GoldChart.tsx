@@ -15,18 +15,21 @@ const RANGES = [
   { label: "7D", days: 7 },
   { label: "30D", days: 30 },
   { label: "1Y", days: 365 },
+  { label: "ALL", days: 365 * 50 },
 ] as const;
 
 export function GoldChart() {
   const [range, setRange] = useState<(typeof RANGES)[number]>(RANGES[1]);
   const data = useMemo(
     () =>
-      generateHistory(range.days).map((p) => ({
+      generateHistory(range.days, range.days > 3650 ? 200 : 80).map((p) => ({
         ...p,
-        date: new Date(p.t).toLocaleDateString(undefined, {
-          month: "short",
-          day: "numeric",
-        }),
+        date: new Date(p.t).toLocaleDateString(
+          undefined,
+          range.days > 365
+            ? { year: "numeric", month: "short" }
+            : { month: "short", day: "numeric" },
+        ),
       })),
     [range],
   );
