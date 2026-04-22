@@ -35,13 +35,19 @@ export const Route = createRootRoute({
         content:
           "Buy, track, and secure digital gold in seconds. Bullion Sea is the modern way to hedge inflation with real XAU-backed holdings.",
       },
-      { property: "og:title", content: "Bullion Sea — Digital Gold Trading" },
+      { property: "og:title", content: "Bullion Sea — Protect Your Wealth with Digital Gold" },
       {
         property: "og:description",
         content: "Protect your wealth with digital gold. Live prices, instant trades, full control.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Bullion Sea — Protect Your Wealth with Digital Gold" },
+      { name: "description", content: "Bullion Sea is a digital gold trading platform for wealth protection." },
+      { property: "og:description", content: "Bullion Sea is a digital gold trading platform for wealth protection." },
+      { name: "twitter:description", content: "Bullion Sea is a digital gold trading platform for wealth protection." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/v9c6imw9iqR2Eggp7uxmaG6EF0K3/social-images/social-1776877711627-ChatGPT_Image_Apr_15,_2026,_03_57_16_AM.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/v9c6imw9iqR2Eggp7uxmaG6EF0K3/social-images/social-1776877711627-ChatGPT_Image_Apr_15,_2026,_03_57_16_AM.webp" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
