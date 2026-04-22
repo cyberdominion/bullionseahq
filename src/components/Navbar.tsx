@@ -34,6 +34,14 @@ export function Navbar() {
             <PriceTicker />
           </div>
           <a
+            href="https://bullionsea.lovable.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex rounded-full border border-gold/40 px-4 py-2 text-sm font-semibold text-foreground hover:bg-gold/10 transition"
+          >
+            Trading Desk
+          </a>
+          <a
             href="#waitlist"
             className="rounded-full bg-gradient-gold px-4 py-2 text-sm font-semibold text-primary-foreground shadow-gold hover:opacity-90 transition"
           >

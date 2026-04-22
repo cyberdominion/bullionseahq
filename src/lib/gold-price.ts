@@ -12,13 +12,20 @@ export function generateHistory(days: number, points = 80): PricePoint[] {
   const now = Date.now();
   const span = days * 24 * 60 * 60 * 1000;
   const out: PricePoint[] = [];
-  let price = BASE_PRICE * (1 - 0.03 + seededRandom(days) * 0.04);
+  // Long-horizon (ALL) starts much lower to reflect decades of appreciation
+  const isLongHorizon = days > 3650;
+  const startPrice = isLongHorizon
+    ? 35 // ~1970s gold price
+    : BASE_PRICE * (1 - 0.03 + seededRandom(days) * 0.04);
+  let price = startPrice;
+  const totalGrowth = isLongHorizon ? BASE_PRICE - startPrice : BASE_PRICE * 0.025;
   for (let i = 0; i < points; i++) {
     const t = now - span + (span * i) / (points - 1);
-    const drift = (seededRandom(days * 31 + i) - 0.5) * (BASE_PRICE * 0.012);
-    const trend = (i / points) * BASE_PRICE * 0.025;
-    price = price + drift + trend / points;
-    out.push({ t, price: Math.max(price, BASE_PRICE * 0.85) });
+    const volatility = isLongHorizon ? price * 0.04 : BASE_PRICE * 0.012;
+    const drift = (seededRandom(days * 31 + i) - 0.5) * volatility;
+    const trendStep = totalGrowth / points;
+    price = price + drift + trendStep;
+    out.push({ t, price: Math.max(price, startPrice * 0.7) });
   }
   // ensure last point ~ current
   out[out.length - 1].price = BASE_PRICE + (seededRandom(days * 7) - 0.5) * 8;
