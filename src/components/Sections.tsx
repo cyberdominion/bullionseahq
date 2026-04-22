@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { GoldChart } from "./GoldChart";
 import dashboardMock from "@/assets/dashboard-mock.jpg";
 import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { joinWaitlist } from "@/lib/waitlist";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -210,6 +212,15 @@ export function ProductPreview() {
                 </li>
               ))}
             </ul>
+            <a
+              href="https://bullionsea.lovable.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-gold px-6 py-3 text-sm font-semibold text-primary-foreground shadow-gold hover:opacity-90 transition"
+            >
+              Go to Trading Desk
+              <span aria-hidden>→</span>
+            </a>
           </div>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -237,6 +248,9 @@ export function ProductPreview() {
 export function Waitlist() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const join = useServerFn(joinWaitlist);
 
   return (
     <section id="waitlist" className="py-24">
@@ -255,13 +269,25 @@ export function Waitlist() {
 
           {submitted ? (
             <div className="mt-8 rounded-full border border-success/40 bg-success/10 px-6 py-3 text-sm text-success">
-              ✓ You're on the list. We'll be in touch.
+              ✓ You're on the list. Check your inbox for a confirmation.
             </div>
           ) : (
             <form
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                if (email.includes("@")) setSubmitted(true);
+                if (!email.includes("@")) return;
+                setLoading(true);
+                setError(null);
+                try {
+                  const result = await join({ data: { email } });
+                  if (result.ok) setSubmitted(true);
+                  else setError(result.error ?? "Something went wrong");
+                } catch (err) {
+                  console.error(err);
+                  setError("Network error. Try again.");
+                } finally {
+                  setLoading(false);
+                }
               }}
               className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center"
             >
@@ -275,11 +301,15 @@ export function Waitlist() {
               />
               <button
                 type="submit"
-                className="rounded-full bg-gradient-gold px-6 py-3 text-sm font-semibold text-primary-foreground shadow-gold hover:opacity-90 transition"
+                disabled={loading}
+                className="rounded-full bg-gradient-gold px-6 py-3 text-sm font-semibold text-primary-foreground shadow-gold hover:opacity-90 transition disabled:opacity-60"
               >
-                Reserve my spot
+                {loading ? "Reserving…" : "Reserve my spot"}
               </button>
             </form>
+          )}
+          {error && (
+            <p className="mt-4 text-sm text-destructive">{error}</p>
           )}
         </motion.div>
       </div>
