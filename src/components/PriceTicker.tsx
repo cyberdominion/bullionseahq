@@ -1,16 +1,25 @@
 import { useEffect, useState } from "react";
-import { getLivePrice } from "@/lib/gold-price";
+import { fetchLivePrice } from "@/lib/gold-price";
 import { motion } from "framer-motion";
 
 export function PriceTicker() {
-  const [{ price, changePct }, setData] = useState(getLivePrice());
+  const [data, setData] = useState<{ price: number; changePct: number } | null>(null);
 
   useEffect(() => {
-    const id = setInterval(() => setData(getLivePrice()), 4000);
-    return () => clearInterval(id);
+    let cancelled = false;
+    const tick = async () => {
+      const next = await fetchLivePrice();
+      if (!cancelled) setData(next);
+    };
+    tick();
+    const id = setInterval(tick, 30_000);
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+    };
   }, []);
 
-  const up = changePct >= 0;
+  const up = (data?.changePct ?? 0) >= 0;
 
   return (
     <motion.div
@@ -24,12 +33,12 @@ export function PriceTicker() {
       </span>
       <span className="text-xs uppercase tracking-widest text-muted-foreground">XAU/USD</span>
       <span className="font-mono text-sm font-semibold text-foreground tabular-nums">
-        ${price.toFixed(2)}
+        {data ? `$${data.price.toFixed(2)}` : "—"}
       </span>
       <span
         className={`font-mono text-xs tabular-nums ${up ? "text-success" : "text-destructive"}`}
       >
-        {up ? "▲" : "▼"} {Math.abs(changePct).toFixed(2)}%
+        {data ? `${up ? "▲" : "▼"} ${Math.abs(data.changePct).toFixed(2)}%` : ""}
       </span>
     </motion.div>
   );
