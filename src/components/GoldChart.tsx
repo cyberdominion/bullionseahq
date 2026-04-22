@@ -112,7 +112,7 @@ export function GoldChart() {
                 fontSize: 12,
               }}
               labelStyle={{ color: "oklch(0.7 0.015 85)" }}
-              formatter={(v: number) => [`$${v.toFixed(2)}`, "XAU/USD"]}
+              formatter={(v) => [`$${Number(v).toFixed(2)}`, "XAU/USD"]}
             />
             <Area
               type="monotone"
