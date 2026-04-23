@@ -4,6 +4,7 @@ import dashboardMock from "@/assets/dashboard-mock.jpg";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { joinWaitlist } from "@/lib/waitlist";
+import { Vault, ShieldCheck, Globe2, Landmark } from "lucide-react";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -62,18 +63,22 @@ export function WhyGold() {
     {
       title: "Store of value",
       body: "Gold has held purchasing power across 50+ centuries and every fiat collapse in history.",
+      Icon: Landmark,
     },
     {
       title: "Inflation hedge",
       body: "When currencies weaken, gold strengthens. The mathematics of scarcity work in your favor.",
+      Icon: ShieldCheck,
     },
     {
       title: "Borderless wealth",
       body: "Owned digitally, redeemable globally. Carry your savings without crossing a border.",
+      Icon: Globe2,
     },
     {
       title: "Zero counterparty risk",
       body: "Allocated bullion in vaulted custody. Not an IOU — actual metal in your name.",
+      Icon: Vault,
     },
   ];
   return (
@@ -113,7 +118,7 @@ export function WhyGold() {
               className="rounded-2xl border border-border bg-card/40 p-6 hover:border-gold/40 transition"
             >
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold/10 text-gold">
-                ◆
+                <it.Icon className="h-5 w-5" />
               </div>
               <h3 className="font-display text-xl font-semibold">{it.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{it.body}</p>
