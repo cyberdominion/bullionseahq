@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { PriceTicker } from "./PriceTicker";
+import logo from "@/assets/logo.jpg";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -11,9 +12,13 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
         <a href="#top" className="flex items-center gap-2 shrink-0">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-gradient-gold shadow-gold">
-            <span className="font-display text-lg font-bold text-primary-foreground">B</span>
-          </div>
+          <img
+            src={logo}
+            alt="Bullion Sea logo"
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-full object-cover shadow-gold"
+          />
           <span className="font-display text-base sm:text-lg font-semibold tracking-tight">
             Bullion <span className="text-gradient-gold">Sea</span>
           </span>
