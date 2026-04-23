@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { PriceTicker } from "./PriceTicker";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo-bg.jpg";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -17,7 +17,7 @@ export function Navbar() {
             alt="Bullion Sea logo"
             width={40}
             height={40}
-            className="h-10 w-10 object-contain"
+            className="h-10 w-10 rounded-full object-cover"
           />
           <span className="font-display text-base sm:text-lg font-semibold tracking-tight">
             Bullion <span className="text-gradient-gold">Sea</span>

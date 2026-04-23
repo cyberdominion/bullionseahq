@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { GoldChart } from "./GoldChart";
 import dashboardMock from "@/assets/dashboard-mock.jpg";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo-bg.jpg";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { joinWaitlist } from "@/lib/waitlist";
@@ -328,7 +328,7 @@ export function Footer() {
     <footer className="border-t border-border/60 py-10">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 text-sm text-muted-foreground md:flex-row">
         <div className="flex items-center gap-2">
-          <img src={logo} alt="Bullion Sea logo" width={24} height={24} className="h-6 w-6 object-contain" />
+          <img src={logo} alt="Bullion Sea logo" width={24} height={24} className="h-6 w-6 rounded-full object-cover" />
           <span>© {new Date().getFullYear()} Bullion Sea. All gold reserved.</span>
         </div>
         <div className="flex gap-6">
