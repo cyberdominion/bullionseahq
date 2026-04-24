@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchLivePrice } from "./gold-price";
+import { fetchLivePrice } from "@/lib/gold-price";
 
 export type MarketStats = {
   /** Avg. EM inflation (%) */
