@@ -4,8 +4,11 @@ import dashboardMock from "@/assets/dashboard-mock.jpg";
 import logo from "@/assets/logo-bg.jpg";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import { Link } from "@tanstack/react-router";
 import { joinWaitlist } from "@/lib/waitlist";
 import { Vault, ShieldCheck, Globe2, Landmark } from "lucide-react";
+import { CountUp } from "./CountUp";
+import { useMarketStats } from "@/lib/market-stats";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
