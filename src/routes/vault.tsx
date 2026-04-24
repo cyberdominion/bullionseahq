@@ -1,11 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Vault, ShieldCheck, Globe2, Lock, BadgeCheck, FileText } from "lucide-react";
+import {
+  Vault,
+  ShieldCheck,
+  Globe2,
+  Lock,
+  BadgeCheck,
+  FileText,
+  Landmark,
+  Mountain,
+  Building2,
+  Sun,
+  Building,
+  Trees,
+} from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Sections";
 import { CountUp } from "@/components/CountUp";
 import { useEffect, useState } from "react";
 import { fetchLivePrice } from "@/lib/gold-price";
+import vaultHero from "@/assets/vault-hero.jpg";
 
 export const Route = createFileRoute("/vault")({
   head: () => ({
@@ -32,6 +46,7 @@ const PARTNERS = [
     name: "Brink's London",
     city: "London, UK",
     flag: "🇬🇧",
+    Icon: Landmark,
     grade: "LBMA Good Delivery",
     capacity: "12,800 kg",
     insured: "Lloyd's of London",
@@ -40,6 +55,7 @@ const PARTNERS = [
     name: "Loomis Zurich",
     city: "Zurich, Switzerland",
     flag: "🇨🇭",
+    Icon: Mountain,
     grade: "LBMA Good Delivery",
     capacity: "9,400 kg",
     insured: "Swiss Re",
@@ -48,6 +64,7 @@ const PARTNERS = [
     name: "Malca-Amit Singapore",
     city: "Singapore Freeport",
     flag: "🇸🇬",
+    Icon: Building2,
     grade: "LBMA / SGPMC",
     capacity: "7,200 kg",
     insured: "AIG",
@@ -56,6 +73,7 @@ const PARTNERS = [
     name: "Transguard DMCC",
     city: "Dubai, UAE",
     flag: "🇦🇪",
+    Icon: Sun,
     grade: "DMCC Tradeflow",
     capacity: "5,600 kg",
     insured: "Lloyd's of London",
@@ -64,6 +82,7 @@ const PARTNERS = [
     name: "Brink's Manhattan",
     city: "New York, USA",
     flag: "🇺🇸",
+    Icon: Building,
     grade: "COMEX Approved",
     capacity: "8,100 kg",
     insured: "Berkshire Hathaway",
@@ -72,6 +91,7 @@ const PARTNERS = [
     name: "Loomis Toronto",
     city: "Toronto, Canada",
     flag: "🇨🇦",
+    Icon: Trees,
     grade: "LBMA Good Delivery",
     capacity: "4,300 kg",
     insured: "Lloyd's of London",
@@ -105,8 +125,26 @@ function VaultPage() {
       <main className="pt-24">
         {/* Hero */}
         <section className="relative overflow-hidden border-b border-border/60 py-20">
-          <div className="absolute inset-0 bg-gradient-to-b from-gold/5 via-transparent to-transparent" />
+          <div className="absolute inset-0">
+            <img
+              src={vaultHero}
+              alt="Bullion Sea partner vault interior with stacks of gold bars"
+              width={1920}
+              height={1088}
+              className="h-full w-full object-cover opacity-30"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/85 to-background" />
+            <div className="absolute inset-0 bg-gradient-to-b from-gold/10 via-transparent to-transparent" />
+          </div>
           <div className="relative mx-auto max-w-6xl px-6 text-center">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6 }}
+              className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-gold/40 bg-gold/10 shadow-gold"
+            >
+              <Vault className="h-8 w-8 text-gold" />
+            </motion.div>
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -181,13 +219,13 @@ function VaultPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.05 }}
-                  className="rounded-2xl border border-border bg-card/40 p-6 hover:border-gold/40 transition"
+                  className="group rounded-2xl border border-border bg-card/40 p-6 hover:border-gold/40 transition"
                 >
                   <div className="flex items-start justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gold/10 text-gold">
-                      <Vault className="h-5 w-5" />
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gold/10 text-gold ring-1 ring-gold/20 group-hover:bg-gold/20 transition">
+                      <p.Icon className="h-6 w-6" strokeWidth={1.75} />
                     </div>
-                    <span className="text-2xl">{p.flag}</span>
+                    <span className="text-3xl leading-none">{p.flag}</span>
                   </div>
                   <h3 className="font-display mt-4 text-lg font-semibold">{p.name}</h3>
                   <p className="text-sm text-muted-foreground">{p.city}</p>
