@@ -123,50 +123,64 @@ function VaultPage() {
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
       <main className="pt-24">
-        {/* Hero */}
-        <section className="relative overflow-hidden border-b border-border/60 py-20">
-          <div className="absolute inset-0">
+        {/* Hero image — fully visible cinematic banner */}
+        <section className="relative overflow-hidden border-b border-border/60">
+          <motion.div
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+            className="relative mx-auto w-full"
+          >
             <img
               src={vaultHero}
               alt="Bullion Sea partner vault interior with stacks of gold bars"
               width={1920}
               height={1088}
-              className="h-full w-full object-cover opacity-30"
+              className="block h-[60vh] max-h-[720px] min-h-[360px] w-full object-cover md:h-[75vh]"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/85 to-background" />
-            <div className="absolute inset-0 bg-gradient-to-b from-gold/10 via-transparent to-transparent" />
-          </div>
-          <div className="relative mx-auto max-w-6xl px-6 text-center">
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-transparent" />
+
+            {/* Floating badge over image */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6 }}
-              className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-gold/40 bg-gold/10 shadow-gold"
-            >
-              <Vault className="h-8 w-8 text-gold" />
-            </motion.div>
-            <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-xs uppercase tracking-[0.3em] text-gold"
+              transition={{ delay: 1.1, duration: 0.5 }}
+              className="absolute left-1/2 bottom-8 -translate-x-1/2 flex items-center gap-2 rounded-full border border-gold/40 bg-background/70 px-4 py-2 backdrop-blur-md"
             >
-              The Vault
-            </motion.p>
+              <Vault className="h-4 w-4 text-gold" />
+              <span className="text-xs uppercase tracking-[0.25em] text-gold">The Vault</span>
+            </motion.div>
+          </motion.div>
+        </section>
+
+        {/* Hero text — appears after the vault is fully seen */}
+        <section className="relative border-b border-border/60 py-20">
+          <div className="relative mx-auto max-w-6xl px-6 text-center">
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.05 }}
-              className="font-display mt-4 text-5xl font-bold md:text-6xl"
+              transition={{ delay: 1.4, duration: 0.6 }}
+              className="font-display text-5xl font-bold md:text-6xl"
             >
               Real metal. <span className="text-gradient-gold">Real custody.</span>
             </motion.h1>
-            <p className="mx-auto mt-6 max-w-2xl text-muted-foreground">
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.6, duration: 0.6 }}
+              className="mx-auto mt-6 max-w-2xl text-muted-foreground"
+            >
               Every gram you own on Bullion Sea is allocated bullion sitting in an
               LBMA-grade vault — not a derivative, not an IOU. Audited quarterly,
               insured at full replacement value.
-            </p>
+            </motion.p>
 
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.8, duration: 0.6 }}
+              className="mt-12 grid gap-6 md:grid-cols-3">
               <StatCard
                 label="Total gold under custody"
                 value={
