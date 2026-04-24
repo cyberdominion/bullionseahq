@@ -18,6 +18,30 @@ const fadeUp = {
 };
 
 export function Problem() {
+  const stats = useMarketStats();
+  const items = [
+    {
+      end: stats.emInflation,
+      label: "Avg. EM inflation in 2024",
+      decimals: 0,
+      suffix: "%",
+      showSign: false,
+    },
+    {
+      end: stats.nairaPower,
+      label: "Naira purchasing power, 5y",
+      decimals: 0,
+      suffix: "%",
+      showSign: true,
+    },
+    {
+      end: stats.goldReturn24m,
+      label: "Gold returns, last 24 months",
+      decimals: 0,
+      suffix: "%",
+      showSign: true,
+    },
+  ];
   return (
     <section className="border-y border-border/60 bg-card/30 py-24">
       <div className="mx-auto max-w-5xl px-6 text-center">
@@ -41,18 +65,22 @@ export function Problem() {
           answer.
         </motion.p>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {[
-            { stat: "21%", label: "Avg. EM inflation in 2024" },
-            { stat: "−40%", label: "Naira purchasing power, 5y" },
-            { stat: "+34%", label: "Gold returns, last 24 months" },
-          ].map((s, i) => (
+          {items.map((s, i) => (
             <motion.div
               key={s.label}
               {...fadeUp}
               transition={{ duration: 0.5, delay: 0.1 + i * 0.05 }}
               className="rounded-2xl border border-border bg-background/60 p-8"
             >
-              <div className="font-display text-5xl font-bold text-gradient-gold">{s.stat}</div>
+              <div className="font-display text-5xl font-bold text-gradient-gold">
+                <CountUp
+                  end={s.end}
+                  decimals={s.decimals}
+                  suffix={s.suffix}
+                  showSign={s.showSign}
+                  restartKey={Math.round(s.end * 10)}
+                />
+              </div>
               <div className="mt-2 text-sm text-muted-foreground">{s.label}</div>
             </motion.div>
           ))}
