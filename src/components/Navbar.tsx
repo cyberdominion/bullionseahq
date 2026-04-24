@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { PriceTicker } from "./PriceTicker";
 import logo from "@/assets/logo-bg.jpg";
 
@@ -25,21 +26,28 @@ export function Navbar() {
         </a>
 
         <nav className="hidden lg:flex items-center gap-8">
-          <a href="#why" className="text-sm text-muted-foreground hover:text-foreground transition">
+          <a href="/#why" className="text-sm text-muted-foreground hover:text-foreground transition">
             Why Gold
           </a>
           <a
-            href="#features"
+            href="/#features"
             className="text-sm text-muted-foreground hover:text-foreground transition"
           >
             Features
           </a>
           <a
-            href="#preview"
+            href="/#preview"
             className="text-sm text-muted-foreground hover:text-foreground transition"
           >
             Product
           </a>
+          <Link
+            to="/vault"
+            className="text-sm text-muted-foreground hover:text-foreground transition"
+            activeProps={{ className: "text-sm text-foreground" }}
+          >
+            Vault
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
@@ -76,26 +84,33 @@ export function Navbar() {
         <div className="lg:hidden border-t border-border/60 bg-background/95 backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3 sm:px-6">
             <a
-              href="#why"
+              href="/#why"
               onClick={closeMenu}
               className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted/40 hover:text-foreground transition"
             >
               Why Gold
             </a>
             <a
-              href="#features"
+              href="/#features"
               onClick={closeMenu}
               className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted/40 hover:text-foreground transition"
             >
               Features
             </a>
             <a
-              href="#preview"
+              href="/#preview"
               onClick={closeMenu}
               className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted/40 hover:text-foreground transition"
             >
               Product
             </a>
+            <Link
+              to="/vault"
+              onClick={closeMenu}
+              className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted/40 hover:text-foreground transition"
+            >
+              Vault
+            </Link>
             <a
               href="https://bullionsea.lovable.app/"
               target="_blank"
