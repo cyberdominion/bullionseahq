@@ -205,7 +205,7 @@ function VaultPage() {
                 value={<CountUp end={HOLDERS} duration={2000} />}
                 sub="across 38 countries"
               />
-            </div>
+            </motion.div>
           </div>
         </section>
 
