@@ -362,16 +362,19 @@ export function Footer() {
           <img src={logo} alt="Bullion Sea logo" width={24} height={24} className="h-6 w-6 rounded-full object-cover" />
           <span>© {new Date().getFullYear()} Bullion Sea. All gold reserved.</span>
         </div>
-        <div className="flex gap-6">
-          <a href="#" className="hover:text-foreground transition">
+        <div className="flex flex-wrap items-center justify-center gap-6">
+          <Link to="/vault" className="hover:text-foreground transition">
+            Vault
+          </Link>
+          <Link to="/security" className="hover:text-foreground transition">
             Security
-          </a>
-          <a href="#" className="hover:text-foreground transition">
+          </Link>
+          <Link to="/terms" className="hover:text-foreground transition">
             Terms
-          </a>
-          <a href="#" className="hover:text-foreground transition">
+          </Link>
+          <Link to="/privacy" className="hover:text-foreground transition">
             Privacy
-          </a>
+          </Link>
         </div>
       </div>
     </footer>
